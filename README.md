@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://brajesh31-dev.github.io/floramesh-js/"><img src="docs/media/field-loop.gif" width="100%" alt="Sunflowers and barley in the wind, ripening grapes, autumn leaves, a window box, climbing roses, meadow flowers, a dandelion setting seed, giant ferns on a root crossing, a water lily opening and a ball rolling through grass"></a>
+  <a href="https://brajesh31-dev.github.io/floramesh-js/"><img src="https://raw.githubusercontent.com/brajesh31-dev/floramesh-js/main/docs/media/field-loop.gif" width="100%" alt="Sunflowers and barley in the wind, ripening grapes, autumn leaves, a window box, climbing roses, meadow flowers, a dandelion setting seed, giant ferns on a root crossing, a water lily opening and a ball rolling through grass"></a>
 </p>
 
 <p align="center">
@@ -216,7 +216,7 @@ export function dispose() {
 }
 ```
 
-Expect a 12 × 12 meter planted plot: `extent` is the half-width, not the diameter. `update` takes elapsed seconds, not frame delta, plus a wind strength. Run it before rendering each camera view. If your terrain is not flat, pass `heightAt(x, z)`, or use `surfaceAt(x, z)` when you can supply a surface normal. Use the [independent light study](lab/example.js) for a full example with terrain, masked roots, and scene-owned lights and shadows.
+Expect a 12 × 12 meter planted plot: `extent` is the half-width, not the diameter. `update` takes elapsed seconds, not frame delta, plus a wind strength. Run it before rendering each camera view. If your terrain is not flat, pass `heightAt(x, z)`, or use `surfaceAt(x, z)` when you can supply a surface normal. Use the [independent light study](https://github.com/brajesh31-dev/floramesh-js/blob/main/lab/example.js) for a full example with terrain, masked roots, and scene-owned lights and shadows.
 
 ## Choose a rendering path
 
