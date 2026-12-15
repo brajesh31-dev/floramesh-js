@@ -2,6 +2,7 @@ import * as T from 'three/webgpu'
 import {plantCatalog,plantSeasons,sampleClimberPath} from 'floramesh-js'
 import {habitats,buildHabitat,buildSpecimen,housePath} from './stages.js'
 import {createDisplay} from './display.js'
+import {startGraphics,showGraphicsUnavailable} from './renderer-state.js'
 
 const $=q=>document.querySelector(q),params=new URLSearchParams(location.search)
 const own=(o,k)=>Object.hasOwn(o,k)
@@ -38,7 +39,12 @@ let wind=param('wind',47,0,125)/100
 const seed=Math.floor(param('seed',0,0,2147483647))
 let world,path=housePath(),editing=false
 let seconds=2.21,last=0,frame=0,growing=false,refresh=false
-const display=await createDisplay($('#stage'),params.has('gl'))
+const graphics=await startGraphics(
+  ()=>createDisplay($('#stage'),params.has('gl')),
+  error=>showGraphicsUnavailable($('#status'),error,params.has('gl'),$('#stage canvas'))
+)
+if(graphics.ready){
+const display=graphics.value
 const {scene,camera,canvas}=display
 const data=canvas.dataset
 const select=(id,active)=>$(id).setAttribute('aria-pressed',String(active))
@@ -470,3 +476,4 @@ document.addEventListener('visibilitychange',()=>{
   else{last=performance.now();request()}
 })
 prepare()
+}
