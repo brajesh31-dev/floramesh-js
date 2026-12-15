@@ -14,8 +14,8 @@ is not required to host the package.
 | Public modules | [field](../src/field.js), [grass](../src/grass.js), [crops](../src/crops.js), [geometry](../src/geometry.js) | Root exports, specialized field factories, reusable CPU geometry and catalog |
 | Animated vegetation | [grass](../src/grass.js), [crops](../src/crops.js), [biome](../src/biome.js), [vineyard](../src/vineyard.js) | Sample roots, allocate instance buffers, choose detail bands, update the TSL material and vegetation conditions |
 | CPU geometry and layout | [geometry](../src/geometry.js), [community](../src/community.js), [hedge plan](../src/hedge-plan.js), [climbing](../src/climbing.js) | Build explicit specimen/stand buffers and share reusable planting, shaping and path logic |
-| Host scene | [light study](../lab/example.js), [field comparison](../lab/main.js), [plant library](../lab/plants.js) | Provide camera, terrain, lighting, user controls and render cadence |
-| Distribution | [manifest](../package.json), [Pages workflow](../.github/workflows/pages.yml), [build script](../scripts/build.mjs) | Keep library exports separate from the bundled, standalone lab pages |
+| Host scene | [light study](https://github.com/brajesh31-dev/floramesh-js/blob/main/lab/example.js), [field comparison](https://github.com/brajesh31-dev/floramesh-js/blob/main/lab/main.js), [plant library](https://github.com/brajesh31-dev/floramesh-js/blob/main/lab/plants.js) | Provide camera, terrain, lighting, user controls and render cadence |
+| Distribution | [manifest](../package.json), [Pages workflow](https://github.com/brajesh31-dev/floramesh-js/blob/main/.github/workflows/pages.yml), [build script](https://github.com/brajesh31-dev/floramesh-js/blob/main/scripts/build.mjs) | Keep library exports separate from the bundled, standalone lab pages |
 
 ## Animated field lifecycle
 
