@@ -5,6 +5,7 @@ import {createGrass,createCrop,cropProfiles,createBiome,biomeProfiles,vineyardPr
 import {labHeight,flowerStrip,vineRows,locateEar,locateSunflower,locateBloom,observationRow} from './plots.js'
 import {createTuning} from './tuning.js'
 import {controls} from './controls.js'
+import {startGraphics,showGraphicsUnavailable} from './renderer-state.js'
 
 const $=s=>document.querySelector(s), query=new URLSearchParams(location.search)
 // Optional long-sightline study. Only the terrain under the current
@@ -15,7 +16,8 @@ const heightAt=wide?(x,z)=>.60*Math.sin(.28*x+.125*z)+.27*Math.cos(.32*z-.16*x)
 const renderer=new T.WebGPURenderer({antialias:true,forceWebGL:query.has('gl')})
 const canvas=renderer.domElement, data=canvas.dataset
 $('main').append(canvas)
-await renderer.init()
+const graphics=await startGraphics(()=>renderer.init(),error=>showGraphicsUnavailable($('output'),error,query.has('gl'),canvas))
+if(graphics.ready){
 const backend=renderer.backend.isWebGPUBackend?'WebGPU':'WebGL 2'
 renderer.shadowMap.enabled=true
 renderer.shadowMap.type=T.PCFShadowMap
@@ -540,3 +542,4 @@ if(['wind','surface','normals'].includes(query.get('map')))diagnostics(query.get
 rebuild()
 frameView(true)
 if(query.get('view')==='cob')selectView('cob')
+}
