@@ -1,0 +1,21 @@
+name: Documentation correction
+description: Report a wrong instruction, broken example, or missing integration detail
+title: "Docs: "
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page, section, or lab URL
+    validations:
+      required: true
+  - type: textarea
+    id: mismatch
+    attributes:
+      label: What happened when you followed it?
+      description: Include the exact step and expected result; redact private inputs.
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Package version or commit, if known
