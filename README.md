@@ -14,7 +14,8 @@
 <p align="center">
   <a href="https://brajesh31-dev.github.io/floramesh-js/plants.html">Plant library</a> ·
   <a href="#quick-start">Quick start</a> ·
-  <a href="docs/API.md">API guide</a> ·
+  <a href="docs/API.md">📚 API guide</a> ·
+  <a href="docs/COMPATIBILITY.md#isolate-a-blank-dark-or-slow-field">🧪 Renderer troubleshooting</a> ·
   <a href="https://brajesh31-dev.github.io/floramesh-js/example.html">Light study</a> ·
   <a href="LICENSE">MIT license</a>
 </p>
