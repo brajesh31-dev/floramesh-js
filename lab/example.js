@@ -2,10 +2,12 @@
 import * as T from 'three/webgpu'
 import {positionLocal} from 'three/tsl'
 import {createGrass,createCrop,createWildflowers,cropProfiles,createBiome,createVineyard,biomeProfiles,vineyardProfile} from 'floramesh-js'
+import {startGraphics,showGraphicsUnavailable} from './renderer-state.js'
 
 const query=new URLSearchParams(location.search)
 const renderer=new T.WebGPURenderer({antialias:true,forceWebGL:query.has('gl'),trackTimestamp:query.has('bench')})
-await renderer.init()
+const graphics=await startGraphics(()=>renderer.init(),error=>showGraphicsUnavailable(null,error,query.has('gl')))
+if(graphics.ready){
 document.body.append(renderer.domElement)
 renderer.shadowMap.enabled=true
 renderer.shadowMap.type=T.PCFShadowMap
@@ -181,3 +183,4 @@ document.addEventListener('visibilitychange',()=>{
 populate()
 placeSun()
 resize()
+}
