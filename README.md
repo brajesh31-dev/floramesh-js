@@ -1,6 +1,8 @@
 <h1 align="center">FloraMesh JS</h1>
 <p align="center">Procedural grass, crops, vines, gardens and woodland for <strong>Three.js</strong> · WebGPU &amp; WebGL 2</p>
 
+<p align="center"><img src="docs/media/field-notes.svg" alt="FloraMesh field notes: from seed to canopy" width="1152"></p>
+
 <p align="center">
   <a href="https://brajesh31-dev.github.io/floramesh-js/"><img src="docs/media/open-lab.svg" width="328" alt="Launch live demo"></a>
 </p>
@@ -18,6 +20,16 @@
 </p>
 
 FloraMesh JS grows plants from a seed and a few functions that describe your terrain. It generates plant geometry and material maps in JavaScript. The geometry API works in a browser, a worker or Node.js. Your scene supplies the light, shadows, fog and wind. Nearby plants show individual kernels, petals and berries. Distant fields use simpler shapes and reuse instance buffers as you move.
+
+| Explore the work | Start here | What you can test |
+| --- | --- | --- |
+| **Field comparison** | [Open the moving field](https://brajesh31-dev.github.io/floramesh-js/) | Switch plants and camera views; compare density, wind and mowing. |
+| **Specimen library** | [Walk the woodland trail](https://brajesh31-dev.github.io/floramesh-js/plants.html?site=primeval) | See the same planting at eye level, from the ridge and at monumental scale. |
+| **Host integration** | [Open the light study](https://brajesh31-dev.github.io/floramesh-js/example.html) | See which parts come from FloraMesh and which belong to the host scene. |
+| **Build your own** | [Start with a working scene](#quick-start) | Add one field, then choose animation or the CPU geometry path. |
+
+[![Verification status](https://github.com/brajesh31-dev/floramesh-js/actions/workflows/verify.yml/badge.svg)](https://github.com/brajesh31-dev/floramesh-js/actions/workflows/verify.yml)
+[![Pages build status](https://github.com/brajesh31-dev/floramesh-js/actions/workflows/pages.yml/badge.svg)](https://github.com/brajesh31-dev/floramesh-js/actions/workflows/pages.yml)
 
 ## Contents
 
@@ -271,14 +283,16 @@ Open the URL Vite prints. The comparison lives at `/`, the plant library at `/pl
 
 ## Project documentation
 
-| Document | Use it for |
+| Need | Guide |
 | --- | --- |
-| [API guide](docs/API.md) | Placement contracts, profiles, geometry and animation options |
-| [Architecture and data flow](docs/ARCHITECTURE.md) | How field placement, rendering and CPU geometry fit together |
-| [Contributing](CONTRIBUTING.md) | Local setup, reproducible tests, and documentation or species changes |
-| [Release and deployment](docs/RELEASING.md) | Distinguish source/package artifacts from Pages, verify all published lab entry points |
-| [Security](SECURITY.md) | Reporting dependency, build and deployment concerns privately |
-| [Third-party notices](THIRD_PARTY_NOTICES.md) | The distinction between project license and included Three.js notice |
+| Find the right guide without reading the entire API | [Documentation hub](docs/README.md) |
+| Integrate a moving field or static specimen | [API reference](docs/API.md) · [Integration recipes](docs/INTEGRATION.md) |
+| Understand how the host, geometry and renderer fit together | [Architecture and data flow](docs/ARCHITECTURE.md) · [Design decision](docs/DECISIONS.md) |
+| Diagnose performance, backend support or motion constraints | [Performance](docs/PERFORMANCE.md) · [Compatibility](docs/COMPATIBILITY.md) · [Accessibility](docs/ACCESSIBILITY.md) |
+| Verify a change or deployable artifact | [Testing](docs/TESTING.md) · [Release and deployment](docs/RELEASING.md) · [Changelog](CHANGELOG.md) |
+| Propose a change or get help | [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Roadmap](ROADMAP.md) |
+| Review safety, privacy and licensing | [Security](SECURITY.md) · [Privacy](PRIVACY.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) |
+| See which repository-standard files apply | [Checklist coverage](docs/PROJECT-CHECKLIST.md) |
 
 ## License
 
