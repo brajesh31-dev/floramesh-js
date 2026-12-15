@@ -1,0 +1,187 @@
+<h1 align="center">FloraMesh JS</h1>
+<p align="center">Procedural grass, crops, vines, gardens and woodland for <strong>Three.js</strong> · WebGPU &amp; WebGL 2</p>
+
+<p align="center">
+  <a href="https://brajesh31-dev.github.io/floramesh-js/"><img src="docs/media/open-lab.svg" width="328" alt="Launch live demo"></a>
+</p>
+
+<p align="center">
+  <a href="https://brajesh31-dev.github.io/floramesh-js/"><img src="docs/media/field-loop.gif" width="100%" alt="Sunflowers and barley in the wind, ripening grapes, autumn leaves, a window box, climbing roses, meadow flowers, a dandelion setting seed, giant ferns on a root crossing, a water lily opening and a ball rolling through grass"></a>
+</p>
+
+<p align="center">
+  <a href="https://brajesh31-dev.github.io/floramesh-js/plants.html">Plant library</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="docs/API.md">API guide</a> ·
+  <a href="https://brajesh31-dev.github.io/floramesh-js/example.html">Light study</a> ·
+  <a href="LICENSE">MIT license</a>
+</p>
+
+FloraMesh JS grows plants from a seed and a few functions that describe your terrain. It generates plant geometry and material maps in JavaScript. The geometry API works in a browser, a worker or Node.js. Your scene supplies the light, shadows, fog and wind. Nearby plants show individual kernels, petals and berries. Distant fields use simpler shapes and reuse instance buffers as you move.
+
+## Plant library
+
+**82 catalog entries · 20 biomes · 17 interactive habitats**
+
+### Primeval woodland
+
+<p align="center">
+  <a href="https://brajesh31-dev.github.io/floramesh-js/plants.html?site=primeval"><img src="docs/media/root-trail.webp" width="49%" alt="Natural scale. A path passes between ostrich ferns and butterbur below an arch of roots."></a>
+  <a href="https://brajesh31-dev.github.io/floramesh-js/plants.html?site=primeval&amp;scale=monumental"><img src="docs/media/monumental.webp" width="49%" alt="Monumental scale. Taller crowns frame the same path from the same eye height."></a>
+</p>
+
+View the [forest trail](https://brajesh31-dev.github.io/floramesh-js/plants.html?site=primeval) at a 1.62 m eye height. Switch **Natural → Monumental** to enlarge the foreground plants while the camera and roots stay put. Look down from the [root ridge](https://brajesh31-dev.github.io/floramesh-js/plants.html?site=primeval&view=ridge) or look up through the [leaf canopy](https://brajesh31-dev.github.io/floramesh-js/plants.html?site=primeval&view=canopy&scale=monumental).
+
+Ostrich fern, royal fern and bracken form the tall layer. Butterbur catches the light on broad, folded leaves. Great horsetail grows in damp groups, and hart’s-tongue fern fills low ledges. [Plant a winding path or place individual crowns on a mesh](docs/API.md#primeval-woodland).
+
+### Meadows and gardens
+
+[![Great burnet, knapweed, red clover and oxeye daisies in the hay meadow](docs/media/hayfield.webp)](https://brajesh31-dev.github.io/floramesh-js/plants.html?site=hayfield)
+
+Mow the [hay meadow](https://brajesh31-dev.github.io/floramesh-js/plants.html?site=hayfield) and follow a red clover crown through regrowth. Switch the [vineyard](https://brajesh31-dev.github.io/floramesh-js/plants.html?site=vineFloor) from spring to summer to see the bulbs disappear. Pick the [redcurrants](https://brajesh31-dev.github.io/floramesh-js/plants.html?species=redCurrant&maturity=65), then switch to winter to inspect the bare canes.
+
+<p align="center">
+  <a href="https://brajesh31-dev.github.io/floramesh-js/plants.html?site=vineFloor"><img src="docs/media/vine-floor.webp" width="32%" alt="Grape hyacinths in the grass between vine rows"></a>
+  <a href="https://brajesh31-dev.github.io/floramesh-js/plants.html?site=windowBox"><img src="docs/media/window-box.webp" width="32%" alt="Pink and red pelargoniums spilling over a window box with orange nasturtiums"></a>
+  <a href="https://brajesh31-dev.github.io/floramesh-js/plants.html?site=cottage"><img src="docs/media/cottage.webp" width="32%" alt="A bed of lavender, marigolds, dahlias and roses"></a>
+  <br>
+  <a href="https://brajesh31-dev.github.io/floramesh-js/plants.html?site=springWood"><img src="docs/media/spring-wood.webp" width="32%" alt="Wild garlic, wood anemones and tightly rolled fern shoots"></a>
+  <a href="https://brajesh31-dev.github.io/floramesh-js/plants.html?site=backwater"><img src="docs/media/backwater.webp" width="32%" alt="Meadowsweet and purple loosestrife above islands of duckweed"></a>
+  <a href="https://brajesh31-dev.github.io/floramesh-js/plants.html?site=winterEdge&amp;light=sunset"><img src="docs/media/winter-edge.webp" width="32%" alt="Dry teasel and thistle heads above broken grass stems"></a>
+</p>
+
+Open a scene and choose **Wide view** to see how individual plants give way to distant stands.
+
+### Formal gardens
+
+<p align="center">
+  <a href="https://brajesh31-dev.github.io/floramesh-js/plants.html?species=boxHedge&amp;shape=ball"><img src="docs/media/topiary.webp" width="32%" alt="A round box topiary inside a clipped hedge with rounded corners"></a>
+  <a href="https://brajesh31-dev.github.io/floramesh-js/plants.html?site=formal&amp;view=gate"><img src="docs/media/climbing-rose.webp" width="32%" alt="Pale pink climbing roses opening along the arch"></a>
+  <a href="https://brajesh31-dev.github.io/floramesh-js/plants.html?site=formal"><img src="docs/media/formal-garden.webp" width="32%" alt="A rose arch in a yew hedge between two closed box borders"></a>
+</p>
+
+Explore the [rose arch](https://brajesh31-dev.github.io/floramesh-js/plants.html?site=formal), then switch to [Overhead](https://brajesh31-dev.github.io/floramesh-js/plants.html?site=formal&view=above) to see how the hedges meet at each corner. The garden reports triangles, plant draws and active buffer size for every detail level. Try [a red rose](https://brajesh31-dev.github.io/floramesh-js/plants.html?site=formal&view=gate&bloom=red) or [a clipped yew cone](https://brajesh31-dev.github.io/floramesh-js/plants.html?species=yewHedge&shape=cone).
+
+Build [a hedge from a path](docs/API.md#clipped-hedges-and-topiary) and keep [the arch clear](docs/API.md#climbing-roses) as the leaves move. Both work in the field renderer and the CPU geometry package.
+
+### Ponds and shallow water
+
+<p align="center">
+  <a href="https://brajesh31-dev.github.io/floramesh-js/plants.html?site=pond"><img src="docs/media/pond.webp" width="49%" alt="White water lilies, yellow pond-lilies and tiny white water crowfoot flowers"></a>
+  <a href="https://brajesh31-dev.github.io/floramesh-js/plants.html?site=shallows"><img src="docs/media/shallows.webp" width="49%" alt="Pink flowering rush, white arrowhead flowers and golden marsh marigolds at the bank"></a>
+</p>
+
+Move **Maturity** from bud to bloom on the [pond](https://brajesh31-dev.github.io/floramesh-js/plants.html?site=pond&maturity=12). Follow the same bank into the [shallows](https://brajesh31-dev.github.io/floramesh-js/plants.html?site=shallows). Your [water level, depth and current](docs/API.md#ponds-and-shallow-water) determine where plants take root and which parts of the surface stay open.
+
+### Pastures, walls and field margins
+
+<p align="center">
+  <a href="https://brajesh31-dev.github.io/floramesh-js/plants.html?site=pasture"><img src="docs/media/pasture.webp" width="32%" alt="Clover, daisies and dandelions in a short pasture"></a>
+  <a href="https://brajesh31-dev.github.io/floramesh-js/plants.html?site=path"><img src="docs/media/edge.webp" width="32%" alt="Broadleaf plantain along a worn path"></a>
+  <a href="https://brajesh31-dev.github.io/floramesh-js/plants.html?site=gateway"><img src="docs/media/gateway.webp" width="32%" alt="Climbers and joint plants around an arched gate"></a>
+  <br>
+  <a href="https://brajesh31-dev.github.io/floramesh-js/plants.html?site=verge"><img src="docs/media/verge.webp" width="32%" alt="Yellow mullein and blue chicory above the verge"></a>
+  <a href="https://brajesh31-dev.github.io/floramesh-js/plants.html?site=woodland"><img src="docs/media/woodland.webp" width="32%" alt="A stand of unfolding woodland ferns"></a>
+  <a href="https://brajesh31-dev.github.io/floramesh-js/plants.html?site=wetland"><img src="docs/media/wetland.webp" width="32%" alt="Sedges, rushes, cattails and yellow flag iris along the water"></a>
+</p>
+
+Select a plant name in any habitat to inspect its geometry. At the [old gateway](https://brajesh31-dev.github.io/floramesh-js/plants.html?site=gateway), use **Edit vine** to train the grapevine over the arch.
+
+### Individual plants and patches
+
+In [**Specimens**](https://brajesh31-dev.github.io/floramesh-js/plants.html?species=dandelion&maturity=96), inspect all 82 catalog entries, switch detail levels, compare seeded variants or view the wireframe. **Copy JS** gives you the current geometry call. Static specimens stop rendering when idle.
+
+```js
+import { createPlantGeometry, getPlantData, createStandGeometry, plantCatalog } from 'floramesh-js/geometry'
+
+const rosette = createPlantGeometry('dandelion', { growth: 0, cutHeight: 0.022 })
+const seedHead = getPlantData('dandelion', { lod: 'near', maturity: 0.96 })
+console.log(plantCatalog.dandelion.lods, seedHead.index.length / 3)
+
+const lavender = createStandGeometry('lavender', {
+  roots: Array.from({ length: 12 }, (_, i) => ({ x: i * 0.53, z: 0, yaw: i * 2.4 }))
+})
+```
+
+For uneven ground, [sample height and normal together](docs/API.md#terrain-and-fixed-roots) with `surfaceAt`. Use a [single indexed stand](docs/API.md#distant-stands) per distant patch in a custom renderer, or set `standAt` on an animated wild plant field.
+
+[Seasonal controls](docs/API.md#seasonal-collection) · [Geometry, materials and raw buffers](docs/API.md#individual-plant-geometry) · [Ground cover and mowing](docs/API.md#ground-cover-and-mowing) · [Wall plants](docs/API.md#wall-plants)
+
+## Explore the collection
+
+Open any scene below. Drag to look around, walk with **WASD** and use **Tune** to adjust ripeness, growth or row spacing.
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="https://brajesh31-dev.github.io/floramesh-js/?view=cob&amp;maturity=96&amp;light=noon"><img src="docs/media/maize.webp" alt="Golden kernels inside a ripening maize husk"><br><strong>Maize</strong></a></td>
+    <td align="center" width="33%"><a href="https://brajesh31-dev.github.io/floramesh-js/?crop=flax&amp;view=near&amp;maturity=47&amp;light=noon"><img src="docs/media/flax.webp" alt="Blue flax flowers over a dense green field"><br><strong>Flax</strong></a></td>
+    <td align="center" width="33%"><a href="https://brajesh31-dev.github.io/floramesh-js/?crop=vineyard&amp;training=lyre&amp;view=far&amp;light=noon&amp;wide"><img src="docs/media/vineyard.webp" alt="Two open curtains of vines above a tilled vineyard alley"><br><strong>Vineyard</strong></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="https://brajesh31-dev.github.io/floramesh-js/?margin&amp;light=noon&amp;view=near"><img src="docs/media/wildflowers.webp" alt="Red poppies and cornflowers at the edge of a field"><br><strong>Flower strip</strong></a></td>
+    <td align="center" width="33%"><a href="https://brajesh31-dev.github.io/floramesh-js/?biome=thicket&amp;view=near&amp;maturity=88&amp;light=noon"><img src="docs/media/blackberries.webp" alt="Red and purple fruit on a bramble cane"><br><strong>Blackberries</strong></a></td>
+    <td align="center" width="33%"><a href="https://brajesh31-dev.github.io/floramesh-js/?biome=reeds&amp;view=near&amp;light=sunset"><img src="docs/media/reeds.webp" alt="Reed plumes catching the evening light"><br><strong>Reed bed</strong></a></td>
+  </tr>
+</table>
+
+- **11 crops** · Grow maize, wheat, barley, rapeseed, sunflower, potato, sugar beet, oats, rye, flax and buckwheat. In the [maize close-up](https://brajesh31-dev.github.io/floramesh-js/?view=cob&maturity=65&tune=surface), raise **Maturity** to open the husk.
+- **3 vine forms** · Compare a [single arch](https://brajesh31-dev.github.io/floramesh-js/?crop=vineyard&view=training&training=arch&growth=24&light=noon), an [in-row double arch](https://brajesh31-dev.github.io/floramesh-js/?crop=vineyard&view=training&training=y&growth=24&light=noon) and a [transverse lyre](https://brajesh31-dev.github.io/floramesh-js/?crop=vineyard&view=training&training=lyre&growth=24&light=noon). Alternate tilled and grassy alleys between rows.
+- **20 biomes and a flower strip** · Follow a moisture gradient from [meadow to reeds](https://brajesh31-dev.github.io/floramesh-js/?biome=floodplain&light=noon), cut [wheel tracks](https://brajesh31-dev.github.io/floramesh-js/?biome=tracks&wide) through grass or mix [hollyhocks and sage](https://brajesh31-dev.github.io/floramesh-js/?biome=garden&layout=edge&view=far) along a garden edge.
+
+## Grass in motion
+
+[![Wild meadow, painterly grass and clipped lawn in the same daylight](docs/media/grass.webp)](https://brajesh31-dev.github.io/floramesh-js/?grass&light=noon)
+
+Compare [Wild Meadow, Painterly and Lawn](https://brajesh31-dev.github.io/floramesh-js/?grass&light=noon) in the same wind. Switch clumping off to see how patches form. [Mow a strip](https://brajesh31-dev.github.io/floramesh-js/?strip&look=0&view=far&tune=growth) and press **Regrow** to watch the cut recover. In a game, pass a moving contact point to bend the grass underfoot.
+
+## Quick start
+
+Install FloraMesh JS from the main branch with Three.js r187. To pin a revision, replace `main` in the URL with a commit SHA.
+
+```sh
+npm install three@0.187.0 https://github.com/brajesh31-dev/floramesh-js/archive/main.tar.gz
+```
+
+Add a patch to a lit scene with a ground plane at `y = 0`. Use `WebGPURenderer` from `three/webgpu` with antialiasing. Its WebGL 2 fallback runs the same TSL materials. For the classic `WebGLRenderer`, use the standalone [geometry API](docs/API.md#individual-plant-geometry) and supply your own material.
+
+```js
+import { createGrass } from 'floramesh-js'
+
+const meadow = createGrass({ style: 'meadow', extent: 6, seed: 144 })
+scene.add(meadow.group)
+
+// In your render loop, pass elapsed seconds and wind strength.
+function draw(seconds) {
+  meadow.update(camera, seconds, 0.6)
+  renderer.render(scene, camera)
+}
+
+// When you remove the patch, call meadow.dispose().
+```
+
+`extent` is the half-width in meters. This patch covers 12 × 12 m. If you only have heights, pass `heightAt(x, z)`. Use `surfaceAt` when your terrain also supplies normals. See the [API guide](docs/API.md) for placement masks, shared wind, contact and [large fields](docs/API.md#large-fields), or open the [light study source](lab/example.js) for a complete scene.
+
+## Run the lab locally
+
+Use Node.js 24 and npm.
+
+```sh
+git clone https://github.com/brajesh31-dev/floramesh-js.git
+cd floramesh-js
+npm ci
+npm run dev
+```
+
+Open the URL Vite prints. The comparison lives at `/`, the plant library at `/plants.html` and the light study at `/example.html`. **High** caps rendering at 60 FPS and **Eco** at 30. Add `?gl` to try the WebGL 2 fallback.
+
+| Command | Result |
+| --- | --- |
+| `npm test` | Tests placement, growth, weather, detail levels and buffer reuse. |
+| `npm run build` | Writes three standalone pages to `dist/`. Keep them together for offline navigation. |
+| `npm run check` | Exercises both backends in Chrome after building. Requires WebGPU. |
+| `npm run check:plants` | Tests all 82 entries, 17 habitats, woodland scale, garden detail levels, seasons, harvest, wall editing, regrowth and mobile layout on both backends. |
+| `npm run motion` | Samples brightness changes in moving grass after building. Requires Chrome with WebGPU. |
+
+## License
+
+[MIT](LICENSE) · [Three.js](https://github.com/mrdoob/three.js) is a peer dependency.
