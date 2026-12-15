@@ -19,6 +19,18 @@
 
 FloraMesh JS grows plants from a seed and a few functions that describe your terrain. It generates plant geometry and material maps in JavaScript. The geometry API works in a browser, a worker or Node.js. Your scene supplies the light, shadows, fog and wind. Nearby plants show individual kernels, petals and berries. Distant fields use simpler shapes and reuse instance buffers as you move.
 
+## Contents
+
+- [Plant library](#plant-library): habitats, specimens and geometry examples
+- [Explore the collection](#explore-the-collection): crops, vineyards and biomes
+- [Grass in motion](#grass-in-motion): scatter, wind and mowing
+- [Quick start](#quick-start): package installation and a complete Three.js scene
+- [Choose a rendering path](#choose-a-rendering-path): WebGPU, WebGL 2 fallback and CPU geometry
+- [Run the lab locally](#run-the-lab-locally): development, build and browser tests
+- [Performance and troubleshooting](#performance-and-troubleshooting)
+- [Project documentation](#project-documentation)
+- [License](#license)
+
 ## Plant library
 
 **82 catalog entries · 20 biomes · 17 interactive habitats**
@@ -136,30 +148,95 @@ Compare [Wild Meadow, Painterly and Lawn](https://brajesh31-dev.github.io/floram
 
 ## Quick start
 
-Install FloraMesh JS from the main branch with Three.js r187. To pin a revision, replace `main` in the URL with a commit SHA.
+### Install into an existing project
+
+Use ESM with a bundler that can resolve the package and the matching Three.js subpaths. This installs from the GitHub source archive; it does not require a package named `floramesh-js` to exist on the public npm registry.
 
 ```sh
 npm install three@0.187.0 https://github.com/brajesh31-dev/floramesh-js/archive/main.tar.gz
 ```
 
-Add a patch to a lit scene with a ground plane at `y = 0`. Use `WebGPURenderer` from `three/webgpu` with antialiasing. Its WebGL 2 fallback runs the same TSL materials. For the classic `WebGLRenderer`, use the standalone [geometry API](docs/API.md#individual-plant-geometry) and supply your own material.
+The manifest declares Three.js `^0.187.0`; the lab pins `0.187.0`. Use that exact revision to reproduce the lab. Pin a FloraMesh commit SHA in place of `main` for a reproducible integration. Do not rely on an unversioned CDN import combined with a different local Three.js version.
+
+### Add your first moving patch
+
+In a browser module in a bundled application, start with a lit scene and create a field. The renderer belongs to your host code; FloraMesh never creates one for you.
 
 ```js
+import * as THREE from 'three/webgpu'
 import { createGrass } from 'floramesh-js'
+
+const renderer = new THREE.WebGPURenderer({ antialias: true })
+await renderer.init()
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
+renderer.setSize(window.innerWidth, window.innerHeight)
+document.body.append(renderer.domElement)
+
+const scene = new THREE.Scene()
+scene.background = new THREE.Color(0xc7def1)
+
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 60)
+camera.position.set(4, 2.1, 5)
+camera.lookAt(0, 0.2, 0)
+
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(12, 12).rotateX(-Math.PI / 2),
+  new THREE.MeshStandardMaterial({ color: 0x68764d })
+)
+scene.add(ground, new THREE.HemisphereLight(0xdce9ff, 0xe5ccab, 1.3))
+const sun = new THREE.DirectionalLight(0xfff0ce, 4)
+sun.position.set(4, 6, 2)
+scene.add(sun)
 
 const meadow = createGrass({ style: 'meadow', extent: 6, seed: 144 })
 scene.add(meadow.group)
 
-// In your render loop, pass elapsed seconds and wind strength.
-function draw(seconds) {
-  meadow.update(camera, seconds, 0.6)
-  renderer.render(scene, camera)
+function resize() {
+  camera.aspect = window.innerWidth / window.innerHeight
+  camera.updateProjectionMatrix()
+  renderer.setSize(window.innerWidth, window.innerHeight)
 }
+window.addEventListener('resize', resize)
 
-// When you remove the patch, call meadow.dispose().
+const started = performance.now()
+renderer.setAnimationLoop((now) => {
+  meadow.update(camera, (now - started) / 1000, 0.6)
+  renderer.render(scene, camera)
+})
+
+// Call when the owning page or view unmounts.
+export function dispose() {
+  renderer.setAnimationLoop(null)
+  window.removeEventListener('resize', resize)
+  meadow.dispose()
+  ground.geometry.dispose()
+  ground.material.dispose()
+  renderer.dispose()
+  renderer.domElement.remove()
+}
 ```
 
-`extent` is the half-width in meters. This patch covers 12 × 12 m. If you only have heights, pass `heightAt(x, z)`. Use `surfaceAt` when your terrain also supplies normals. See the [API guide](docs/API.md) for placement masks, shared wind, contact and [large fields](docs/API.md#large-fields), or open the [light study source](lab/example.js) for a complete scene.
+Expect a 12 × 12 meter planted plot: `extent` is the half-width, not the diameter. `update` takes elapsed seconds, not frame delta, plus a wind strength. Run it before rendering each camera view. If your terrain is not flat, pass `heightAt(x, z)`, or use `surfaceAt(x, z)` when you can supply a surface normal. Use the [independent light study](lab/example.js) for a full example with terrain, masked roots, and scene-owned lights and shadows.
+
+## Choose a rendering path
+
+| Use case | Entry point | Rendering contract |
+| --- | --- | --- |
+| Animated fields, mowing, wind, crop stages and biome layers | `floramesh-js`, `floramesh-js/grass`, `floramesh-js/crops` | Use `WebGPURenderer` from `three/webgpu`. It can use WebGPU or its WebGL 2 backend. |
+| Exercise the fallback deliberately | Same animated package and renderer | Set `forceWebGL: true` when constructing the renderer, or append `?gl` to a lab URL. This is not the classic `WebGLRenderer`. |
+| Produce static geometry in Node, a worker, or a classic Three.js scene | `floramesh-js/geometry` | Get typed arrays with `getPlantData` / `getStandData` or CPU-built `BufferGeometry` with `createPlantGeometry` / `createStandGeometry`. The consumer supplies the material and any animation. |
+| Feed another engine | `floramesh-js/geometry` | Transmit or convert the indexed buffers; the Three.js TSL material and its animation are not part of the exported geometry. |
+
+WebGPU availability depends on the browser, OS, driver, device and page context. Use HTTPS or a trusted local development origin and check the backend label in the lab. WebGL 2 also depends on browser access to a graphics context. There is no WebGL 1 path in the lab. A downloadable build still needs a compatible renderer; packaging the HTML does not change the browser's graphics support.
+
+```js
+import { getPlantData } from 'floramesh-js/geometry'
+
+const plant = getPlantData('dandelion', { seed: 144, lod: 'near', maturity: 0.96 })
+console.log(plant.index.length / 3, 'indexed triangles')
+```
+
+The [API guide](docs/API.md) covers species identifiers, surface callbacks, terrain masks, growth and seasons, opt-in maps, buffer details, and costs.
 
 ## Run the lab locally
 
@@ -181,6 +258,27 @@ Open the URL Vite prints. The comparison lives at `/`, the plant library at `/pl
 | `npm run check` | Exercises both backends in Chrome after building. Requires WebGPU. |
 | `npm run check:plants` | Tests all 82 entries, 17 habitats, woodland scale, garden detail levels, seasons, harvest, wall editing, regrowth and mobile layout on both backends. |
 | `npm run motion` | Samples brightness changes in moving grass after building. Requires Chrome with WebGPU. |
+
+## Performance and troubleshooting
+
+- **A field jitters or pauses after a jump:** the camera window resamples newly visible tiles. Compare a slow walk with a teleport; start with one layer and a shorter `distance` before tuning densities or shader inputs.
+- **The canvas is blank or no WebGPU adapter is available:** first try the equivalent lab URL with `gl` in its query string. If WebGL 2 also fails, check browser graphics settings or test the CPU geometry route independently.
+- **The grass is dark or merges into the ground:** add fill and directional light, keep antialiasing on, confirm the terrain and roots use matching units, and check that the renderer was initialized before the first draw.
+- **The field looks static:** call `update` with increasing elapsed seconds and a nonzero wind value; the geometry-only entry point does not add the animated material.
+- **Overhead grows after repeated navigation:** stop your animation loop, call the field's `dispose()`, and dispose host-owned materials and geometries. The lab's multiple side-by-side canvases are a comparison tool, not the recommended starting configuration for a game.
+- **Plants hover or cross an obstacle:** verify the callbacks in the plot's local coordinate space. Make a mask return zero over the obstacle footprint, and use the same height samples for the floor and roots.
+- **The expected detail disappears at a distance:** inspect distance, camera elevation and density. Distant stands preserve silhouette rather than individual petals or kernels. Start with the [large-field guidance](docs/API.md#large-fields).
+
+## Project documentation
+
+| Document | Use it for |
+| --- | --- |
+| [API guide](docs/API.md) | Placement contracts, profiles, geometry and animation options |
+| [Architecture and data flow](docs/ARCHITECTURE.md) | How field placement, rendering and CPU geometry fit together |
+| [Contributing](CONTRIBUTING.md) | Local setup, reproducible tests, and documentation or species changes |
+| [Release and deployment](docs/RELEASING.md) | Distinguish source/package artifacts from Pages, verify all published lab entry points |
+| [Security](SECURITY.md) | Reporting dependency, build and deployment concerns privately |
+| [Third-party notices](THIRD_PARTY_NOTICES.md) | The distinction between project license and included Three.js notice |
 
 ## License
 
