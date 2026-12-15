@@ -201,7 +201,11 @@ function prepare(reset=true){
     $('#links').replaceChildren()
     for(const id of h.species){
       const a=document.createElement('a')
-      a.href='?site='+site+'&species='+id+(seed?'&seed='+seed:'')
+      const target=new URL('./plants.html',location.href)
+      target.searchParams.set('site',site)
+      target.searchParams.set('species',id)
+      if(seed)target.searchParams.set('seed',String(seed))
+      a.href=target.href
       a.textContent=plantCatalog[id].label
       a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();showPlant(id,true)}
       $('#links').append(a)
