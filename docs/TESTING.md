@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | Node contracts | `npm test` | Browser shaders or GPU support |
 | Package shape | `npm pack --dry-run`, then install the tarball in a clean project | Registry publication or availability |
+| Graphics startup | Build, install Chromium with `npx playwright install chromium`, then run `node scripts/verify-graphics-startup.mjs` (unavailable mode) and optionally `node scripts/verify-graphics-startup.mjs --software` (software WebGL 2) | Physical GPU or device certification |
 | Runtime fields | Build, then `npm run check` | All operating systems or devices |
 | Specimens and habitats | Build, then `npm run check:plants` | That a given consumer host owns inputs and resources correctly |
 | Motion comparison | Build, then `npm run motion` | A human preference or a universal performance threshold |
