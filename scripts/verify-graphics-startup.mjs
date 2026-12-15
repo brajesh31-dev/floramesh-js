@@ -15,10 +15,26 @@ try {
     const errors=[]
     page.on('pageerror',error=>errors.push(error.message))
     try {
-      await page.goto(new URL(`../dist/${name}.html?gl&pause`,import.meta.url).href)
+      const query=name==='plants'&&software?'gl&pause&site=pasture&seed=713':'gl&pause'
+      await page.goto(new URL(`../dist/${name}.html?${query}`,import.meta.url).href)
       if(software){
         await page.locator('canvas[data-backend="WebGL 2"]').waitFor({timeout:45000})
         assert.equal(await page.getByText('This browser could not start WebGL 2.',{exact:false}).count(),0)
+        if(name==='plants'){
+          const links=page.locator('#links a')
+          await links.first().waitFor({timeout:30000})
+          const destinations=await links.evaluateAll(nodes=>nodes.map(link=>link.href))
+          for(const address of destinations){
+            const target=new URL(address)
+            assert.ok(target.pathname.endsWith('/plants.html'))
+            assert.equal(target.searchParams.get('site'),'pasture')
+            assert.equal(target.searchParams.get('seed'),'713')
+            assert.ok(target.searchParams.get('species'))
+          }
+          const species=new URL(destinations[0]).searchParams.get('species')
+          await links.first().click()
+          await page.waitForFunction(expected=>document.querySelector('canvas')?.dataset.species===expected,species)
+        }
       }else{
         const message=page.getByRole('status').filter({hasText:'This browser could not start WebGL 2.'})
         await message.waitFor({state:'visible',timeout:12000})
