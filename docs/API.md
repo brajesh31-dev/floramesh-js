@@ -309,7 +309,7 @@ Call `plantShelves(scan, scene, starts)` once. Call `update(camera, seconds, win
 
 </details>
 
-Use `surfaceAt` for single-valued terrain. The [lab implementation](../lab/primeval.js) uses a procedural support and fixed plant anchors. The root mesh and the **Monumental** scale switch belong to the demonstration. Call `setHeight(meters)` on a single-species layer or supply `scale` per root to control size in a host scene.
+Use `surfaceAt` for single-valued terrain. The [lab implementation](https://github.com/brajesh31-dev/floramesh-js/blob/main/lab/primeval.js) uses a procedural support and fixed plant anchors. The root mesh and the **Monumental** scale switch belong to the demonstration. Call `setHeight(meters)` on a single-species layer or supply `scale` per root to control size in a host scene.
 
 The table shows triangle counts for one fully grown plant at seed 615, variant 0. The height is the profile's nominal value. The mesh bounds include the actual arch and leaf tips. The three ordinary levels share an index prefix. The stand uses a separate mesh with the same seeded habit.
 
@@ -348,7 +348,7 @@ pond.update(camera, seconds, 0.4)
 
 ## Formal gardens
 
-Open the [garden](https://brajesh31-dev.github.io/floramesh-js/plants.html?site=formal), [walk up to the rose](https://brajesh31-dev.github.io/floramesh-js/plants.html?site=formal&view=gate) or [look down on the plan](https://brajesh31-dev.github.io/floramesh-js/plants.html?site=formal&view=above). Use the detail selector to hold a tier while orbiting. See the [complete layout](../lab/garden.js).
+Open the [garden](https://brajesh31-dev.github.io/floramesh-js/plants.html?site=formal), [walk up to the rose](https://brajesh31-dev.github.io/floramesh-js/plants.html?site=formal&view=gate) or [look down on the plan](https://brajesh31-dev.github.io/floramesh-js/plants.html?site=formal&view=above). Use the detail selector to hold a tier while orbiting. See the [complete layout](https://github.com/brajesh31-dev/floramesh-js/blob/main/lab/garden.js).
 
 ### Clipped hedges and topiary
 
@@ -580,7 +580,7 @@ The double arch is a visual preset based on [vine training in the Palatinate reg
 
 Wire height interpolates between the terrain samples at the posts. Local variation affects the free growth above the wood. Choose a wider row pitch for a wide canopy. A placement mask removes individual vines. Supports remain in occupied bays and can span gaps. Split the rows into separate plots for crossings that must be clear of wire.
 
-`setGrowth(0)` keeps the rooted stock, old wood and supports. The asymmetrical head includes old stubs and cut faces. New growth carries the leaves and fruit. `maturity` colors individual berries from green through rose to violet and bronzes older leaves. The default is 0.88 for a standalone vineyard. **Vine form**, **Head** and **Detail** frame the support, the pruning cuts and the grapes. Lower **Growth** to inspect the skeleton. The lab combines vines with a separate track layer in `vineRows` in [`lab/plots.js`](../lab/plots.js). Choose **Tune → Rows → Between rows** to compare alternating worked alleys with continuous grass. **Wheel wear** affects both kinds. The library keeps the layers independent so a host can reuse its own floor.
+`setGrowth(0)` keeps the rooted stock, old wood and supports. The asymmetrical head includes old stubs and cut faces. New growth carries the leaves and fruit. `maturity` colors individual berries from green through rose to violet and bronzes older leaves. The default is 0.88 for a standalone vineyard. **Vine form**, **Head** and **Detail** frame the support, the pruning cuts and the grapes. Lower **Growth** to inspect the skeleton. The lab combines vines with a separate track layer in `vineRows` in [`lab/plots.js`](https://github.com/brajesh31-dev/floramesh-js/blob/main/lab/plots.js). Choose **Tune → Rows → Between rows** to compare alternating worked alleys with continuous grass. **Wheel wear** affects both kinds. The library keeps the layers independent so a host can reuse its own floor.
 
 ```js
 import { createBiome } from 'floramesh-js'
@@ -674,7 +674,7 @@ function updateVerge(camera, seconds, wind, contact) {
 - `moisture` (0.43) and `disturbance` (0.56) set the average site conditions. The optional callbacks `moistureAt` and `disturbanceAt` replace the respective procedural fields. Each returns a value from 0 to 1. `coverAt` scales all three layers, with 0 excluding roots.
 - `verge.sample(x,z)` reports distance, local moisture (`damp`), disturbance (`open`) and three flower weights. Open soil favors poppies. As ground becomes saturated the mix thins and grass fills in. These are art controls for placement. Surface wetness describes recent rain and changes the shader independently.
 - For a custom mixture use `createWildflowers({ mixAt: (x,z) => ({ poppy: 2, cornflower: 1, chamomile: 1 }) })`. Nonnegative weights are relative. A zero total or `null` skips the plant. Without a callback all three types occur in roughly equal numbers. `densityAt` is a separate acceptance probability. Scale it to adjust cover while keeping the remaining roots in place. Changing the separate `density` option changes spacing.
-- Keep placement callbacks deterministic. Recreate affected layers after a mask edit. The templates share one material and the crop system's streaming, contact and wind. On unload call `dispose()` on each layer. The host owns the ground. Blend the layers' optional `groundColorNode` results along the same edge if needed. The lab example is in `flowerStrip` in [`lab/plots.js`](../lab/plots.js).
+- Keep placement callbacks deterministic. Recreate affected layers after a mask edit. The templates share one material and the crop system's streaming, contact and wind. On unload call `dispose()` on each layer. The host owns the ground. Blend the layers' optional `groundColorNode` results along the same edge if needed. The lab example is in `flowerStrip` in [`lab/plots.js`](https://github.com/brajesh31-dev/floramesh-js/blob/main/lab/plots.js).
 
 ## Surface and lighting
 
@@ -688,7 +688,7 @@ grass.setConditions({ wetness: 0.9 })
 
 The sky belongs to the demo scene. Add the environment and fog that fit your own scene.
 
-The material uses shadowed direct illumination for wrap lighting, leaf transmission and highlights. Sky and environment light provide fill. Enable shadows on the renderer and the light, then mark the host objects that cast them. Plants receive those shadows by default. Crops, tall grasses, wildflowers, understory and vines can also use `castShadow: true`. In mixed borders this option applies only to the woody and herbaceous upper layers. Use a short range for casters. The streamed set is chosen for the viewing camera, so off-screen plants can be absent from a light's view. Within the foliage, height and local exposure approximate canopy occlusion. There is no separate per-leaf shadow pass. See [`lab/example.js`](../lab/example.js) for a rotated plot, a camera rig, a terrain mask and a cached directional shadow.
+The material uses shadowed direct illumination for wrap lighting, leaf transmission and highlights. Sky and environment light provide fill. Enable shadows on the renderer and the light, then mark the host objects that cast them. Plants receive those shadows by default. Crops, tall grasses, wildflowers, understory and vines can also use `castShadow: true`. In mixed borders this option applies only to the woody and herbaceous upper layers. Use a short range for casters. The streamed set is chosen for the viewing camera, so off-screen plants can be absent from a light's view. Within the foliage, height and local exposure approximate canopy occlusion. There is no separate per-leaf shadow pass. See [`lab/example.js`](https://github.com/brajesh31-dev/floramesh-js/blob/main/lab/example.js) for a rotated plot, a camera rig, a terrain mask and a cached directional shadow.
 
 Pass `true` as the fifth argument of `update` for wind, pigment and contact in RGB. Use `'surface'` for local wetness, drought and maturity or `'normals'` for view-space normals. These views go through the renderer's fog and output transform.
 
