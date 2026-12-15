@@ -29,7 +29,10 @@
   },
   "files": [
     "src",
-    "docs/API.md"
+    "*.md",
+    "docs/*.md",
+    "docs/media/*.svg",
+    "docs/media/*.webp"
   ],
   "scripts": {
     "dev": "vite lab",
