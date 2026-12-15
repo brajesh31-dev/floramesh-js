@@ -76,3 +76,38 @@ renderer backend switch for the animated node materials.
 - **Packaged demo failing but Vite works:** use the output artifact. Pages embeds
   scripts in three relative-link HTML files; it does not ship the Vite source
   routes directly.
+
+## Who owns an animated field?
+
+```mermaid
+sequenceDiagram
+    participant Page as Host view
+    participant Field as FloraMesh field
+    participant Camera as Three.js camera
+    participant Renderer as Three.js node renderer
+    Page->>Field: Configure seed, placement and bounds
+    Page->>Renderer: Initialize and size renderer
+    Page->>Page: Attach field.group to scene
+    loop On visible animation frames
+        Page->>Camera: Apply input and aspect changes
+        Page->>Field: update(camera, elapsed seconds, wind)
+        Page->>Renderer: Draw the host scene
+    end
+    Page->>Page: Stop its callback and detach the group
+    Page->>Field: Dispose field resources
+    Page->>Renderer: Dispose only if no host view still owns it
+```
+
+Treat the diagram as an ownership boundary, not a claim that the field sets up the camera. A standalone preview can own everything. An embedded view in a larger app might share a renderer and must not dispose it on every route change. The same project can use the animated path for a wide field and a CPU-created specimen beside it.
+
+## Failure and change boundaries
+
+| Area | What to preserve | How to distinguish failure |
+| --- | --- | --- |
+| Public library | Entrypoints and named imports in the manifest | A package import test should run without the demo HTML or Vite source. |
+| CPU geometry | Indexed shape, compatible units and options | Verify shape attributes against a seed without opening a browser. |
+| Animated fields | Root masks, tile ring/detail behavior and host-owned cadence | Record backend and camera path; compare stationary and moving work separately. |
+| Pages labs | Relative navigation, visible presets and independent examples | Open the generated files, not only development routes. |
+| Documentation | Accurate examples for both artifacts | Test local links, runnable imports and actual scene names. |
+
+See [integration](INTEGRATION.md) for how to test sloped paths and teardown, [performance](PERFORMANCE.md) for the measurement protocol, and [Testing](TESTING.md) to choose repeatable verification.
