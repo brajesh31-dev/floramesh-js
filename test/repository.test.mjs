@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
 
 const root = new URL('../', import.meta.url)
 const load = path => readFileSync(new URL(path, root), 'utf8')
-const documents = [
-  'README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'THIRD_PARTY_NOTICES.md',
-  'docs/API.md', 'docs/ARCHITECTURE.md', 'docs/RELEASING.md'
-]
+const markdownIn = (directory, prefix = '') => readdirSync(new URL(directory, root), { withFileTypes: true })
+  .filter(entry => entry.isFile() && entry.name.endsWith('.md'))
+  .map(entry => prefix + entry.name)
+const documents = [...markdownIn('./'), ...markdownIn('./docs/', 'docs/')]
 const markdown = path => load(path).replace(/^\s*```[^\n]*\n[\s\S]*?^```\s*$/gm, '')
 const githubAnchor = heading => heading.toLowerCase().replace(/[^\p{L}\p{N}_ -]/gu, '').replaceAll(' ', '-')
 const visibleLinks = source => [
